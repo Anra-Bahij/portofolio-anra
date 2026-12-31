@@ -5,8 +5,8 @@ const names=()=>[t('Beranda','Home'),t('Tentang','About'),t('Proyek','Projects')
 const contacts=[
 {n:'GitHub',u:R.slice(0,-1),c:'#333a4d',i:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',publik:true},
 {n:'Telegram',u:'https://t.me/bahijkece',c:'#229ED9',i:'<path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/>',publik:true},
-{n:'WhatsApp',u:'https://wa.me/6287722011556',c:'#1faa53',i:'<path d="M4 20l1.5-4A8 8 0 1 1 8 18.5zM9 9c0 3 3 6 6 6"/>',publik:false},
-{n:'Email',u:'mailto:anrasyauqiybahij@gmail.com',c:'#d94335',i:'<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>',publik:false}]
+{n:'WhatsApp',u:'https://wa.me/6287722011556',c:'#1faa53',i:'<path d="M4 20l1.5-4A8 8 0 1 1 8 18.5zM9 9c0 3 3 6 6 6"/>',publik:true},
+{n:'Email',u:'mailto:anrasyauqiybahij@gmail.com',c:'#d94335',i:'<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>',publik:true}]
 const projects=()=>[
 {id:'pmr',n:'PMR 33',d:t('Aplikasi Android pendukung organisasi PMR.','Android app supporting a youth Red Cross organisation.'),s:t('Status belum diverifikasi','Status unverified'),parts:[['Android','Kotlin, Jetpack Compose, Supabase, Firebase',t('Cakupan: anggota, pengurus, jadwal, absensi, informasi organisasi, petugas jaga.','Scope: members, officers, schedules, attendance, organisation info, duty roster.'),R+'pmr-33']]},
 {id:'bnb',n:'BnB Cemilan',d:t('Satu ekosistem dengan tiga implementasi.','One ecosystem, three implementations.'),s:t('Tiga subproyek','Three subprojects'),parts:[
@@ -34,7 +34,7 @@ function run(c){const o=$('#out');if(c=='clear')return o.textContent=''
 const m={help:'help about projects skills contact github resume clear',about:'Anra Syauqiy Bahij | ANRA',projects:projects().map(p=>p.n).join(', '),skills:'Kotlin, Jetpack Compose, Supabase, Firebase, Web/PWA',contact:contacts.filter(x=>x.publik).map(x=>x.n+': '+x.u).join('\n'),github:R,resume:t('CV belum tersedia.','CV not available yet.')}
 o.textContent+=`$ ${c}\n${Object.hasOwn(m,c)?m[c]:t('Perintah tidak dikenal. Ketik help.','Unknown command. Type help.')}\n`;o.scrollTop=o.scrollHeight}
 function menu(o){$('#nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o);$('#menu').textContent=o?'✕':'☰'}
-function render(){const [p,id]=(location.hash.slice(1)||'home').split('/');document.documentElement.lang=L;$('#lang').setAttribute('aria-checked',L=='en');$('#find').setAttribute('aria-label',t('Cari','Search'));$('#theme').setAttribute('aria-label',t('Ganti tema','Toggle theme'));menu(false)
+function render(){const [p,id]=(location.hash.slice(1)||'home').split('/');document.documentElement.lang=L;$('#lang').setAttribute('aria-checked',L=='en');$('#theme').setAttribute('aria-label',t('Ganti tema','Toggle theme'));menu(false)
 $('#nav').innerHTML=pages.map((x,i)=>`<a href="#${x}" ${x==p?'aria-current="page"':''}>${names()[i]}</a>`).join('')
 $('#app').innerHTML=views[p]?views[p](id):`<h1>404</h1><p>${t('Halaman tidak ditemukan.','Page not found.')}</p><a class="btn" href="#home">${t('Ke beranda','Back home')}</a>`
 if(p=='stats')github();scrollTo(0,0)
@@ -45,7 +45,7 @@ const items=[...pages.map((x,i)=>[names()[i],()=>location.hash=x]),...projects()
 $('#results').replaceChildren(...items.filter(([n])=>n.toLowerCase().includes(q)).map(([n,f])=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=n;b.onclick=()=>{$('#palette').close();f()};li.append(b);return li}))}
 function openPalette(){const d=$('#palette');if(d.open)return d.close();$('#q').value='';$('#q').placeholder=t('Cari halaman, proyek, perintah','Search pages, projects, actions');search();d.showModal()}
 $('#q').oninput=search;$('#q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#results button')?.click()}}
-$('#find').onclick=openPalette;$('#theme').onclick=toggleTheme;$('#lang').onclick=toggleLang
+$('#theme').onclick=toggleTheme;$('#lang').onclick=toggleLang
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();openPalette()}})
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
 $('#nav').onclick=e=>{if(e.target.closest('a'))menu(false)}
