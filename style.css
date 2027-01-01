@@ -21,12 +21,13 @@ h2{font-size:clamp(1.35rem,5vw,1.8rem);letter-spacing:-.02em;margin:48px 0 16px}
 p{color:var(--mu);max-width:58ch;margin-bottom:12px}.who{color:var(--a);margin:0}
 .hero{display:grid;gap:24px;padding-top:16px;align-items:center}
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.cta .btn{padding-inline:8px;font-size:.93rem;text-align:center}
-.art{position:relative;height:230px;--big:200px;--small:122px}
+.art{position:relative;height:240px;--big:204px;--small:122px}
 .art i{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;font-style:normal}
-.ring{border:1px solid #9b7bff70}.r1{width:var(--big);height:var(--big);animation:spin 9s linear infinite}.r2,.core{width:var(--small);height:var(--small)}.r2{animation:spin 5s linear infinite reverse}
+.ring{border:1px solid #9b7bff70}.r1{width:var(--big);height:var(--big);animation:spin 11s linear infinite}.r2,.core{width:var(--small);height:var(--small)}.r2{width:calc(var(--small) + 26px);height:calc(var(--small) + 26px);animation:spin 5s linear infinite reverse}
 .core{display:grid;place-items:center;background:radial-gradient(circle,#6c8cff55,#9b7bff14);box-shadow:0 0 48px var(--glow)}
 .core img{width:100%;height:100%;border-radius:50%;object-fit:cover;padding:6px}
-.dot{position:absolute;top:-5px;left:calc(50% - 5px);width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 10px 2px var(--a)}.r2 .dot{background:var(--b);box-shadow:0 0 10px 2px var(--b)}
+.sat{position:absolute;inset:0;rotate:var(--d)}.sat b{position:absolute;top:-13px;left:calc(50% - 13px);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--a);box-shadow:0 0 10px var(--glow);transform:rotate(calc(-1 * var(--d)));animation:spin 11s linear infinite reverse}.r2 .sat b{color:var(--b);animation:spin 5s linear infinite}
+.sat svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @keyframes spin{to{rotate:360deg}}
 .grid{display:grid;gap:var(--s);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .card{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 92%,var(--a)),var(--card) 55%);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
