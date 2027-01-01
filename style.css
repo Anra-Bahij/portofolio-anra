@@ -39,8 +39,8 @@ p{color:var(--mu);max-width:58ch;margin-bottom:12px}.who{color:var(--a);margin:0
 ul{list-style:none}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.chips li{font-size:.78rem;background:var(--glow);border-radius:8px;padding:3px 9px}.more{color:var(--a)}
 .term{font-family:ui-monospace,monospace;font-size:.9rem}.term pre{white-space:pre-wrap;max-height:220px;overflow:auto;font:inherit;margin-bottom:12px}.term input{width:100%;font-size:16px}
 .contact{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--tx)}
-.ico{width:58px;height:58px;flex:none;border-radius:16px;display:grid;place-items:center;background:var(--br);box-shadow:0 10px 24px -10px var(--br),inset 0 1px #fff4;transition:transform .3s}
-.ico svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.contact:hover .ico{transform:scale(1.08) rotate(-5deg)}
+.ico{width:58px;height:58px;flex:none;border-radius:16px;display:grid;place-items:center;background:var(--bg-ico);color:#fff;box-shadow:0 10px 24px -10px var(--br),inset 0 1px #fff4;transition:transform .3s}
+.ico svg{width:30px;height:30px;fill:currentColor}.ico.github{color:#0d1117}[data-theme=light] .ico.github{--br:#24292f!important;--bg-ico:#24292f!important;color:#fff}.contact:hover .ico{transform:scale(1.08) rotate(-5deg)}
 dialog{margin:10vh auto;width:min(520px,92vw);max-height:80vh;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:14px}dialog::backdrop{background:#0009}dialog input{width:100%}#results li{margin-top:6px}#results button{width:100%;justify-content:flex-start}
 footer{margin-top:48px;padding:28px 20px;text-align:center;background:var(--card);border-top:1px solid var(--line);color:var(--tx)}
 @media(hover:hover){.project:hover{transform:translateY(-4px);border-color:var(--a)}}
