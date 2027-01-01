@@ -16,7 +16,7 @@ function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}
 function layout(){const w=document.documentElement.clientWidth
 ax=w<760?w-38:w*.9;rx=ax-(w<760?18:24);ry=w<760?70:90
 x=rx;y=ry;vx=vy=0;draw()}
-card.onpointerdown=e=>{card.setPointerCapture(e.pointerId);drag={dx:x-e.pageX,dy:y-e.pageY};vx=vy=0;wake()}
+card.onpointerdown=e=>{clearInterval(hint);card.setPointerCapture(e.pointerId);drag={dx:x-e.pageX,dy:y-e.pageY};vx=vy=0;wake()}
 card.onpointermove=e=>{if(!drag)return
 const nx=Math.max(50,Math.min(document.documentElement.clientWidth-50,e.pageX+drag.dx)),ny=Math.max(60,e.pageY+drag.dy)
 vx=(nx-x)*12;vy=(ny-y)*12;x=nx;y=ny}
@@ -25,4 +25,6 @@ let width=innerWidth
 addEventListener('resize',()=>{if(innerWidth!=width){width=innerWidth;layout()}})
 layout()
 if(!still.matches){x+=18;wake()}
+// Goyangan kecil berkala sebagai petunjuk bisa ditarik; berhenti setelah kartu pertama kali disentuh.
+const hint=setInterval(()=>{if(!still.matches){vx+=90;wake()}},3000)
 })()
