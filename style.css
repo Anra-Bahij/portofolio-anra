@@ -70,3 +70,4 @@ article.card .chips{margin-top:24px}
 .row:first-child{border-top:0}.row small{display:block;opacity:.7;margin-top:4px}.row i{color:var(--a);font-style:normal}
 
 .ico.tiktok svg{filter:drop-shadow(-1.5px -1.5px 0 #25f4ee) drop-shadow(1.5px 1.5px 0 #fe2c55)}
+.li{width:24px;height:24px;vertical-align:middle;margin:-3px 14px 0 0;fill:none;stroke:var(--mu);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
