@@ -56,3 +56,5 @@ footer{margin-top:48px;padding:28px 20px;text-align:center;background:var(--card
 .idcard small{display:block;margin-top:3px;font:7px ui-monospace,monospace;letter-spacing:.06em;color:#4d566e}
 html{overflow-x:hidden}
 @media(max-width:759px){.hero{padding-top:140px}}
+.feat{list-style:disc;padding-left:20px;margin:8px 0}.feat li{margin-top:6px}
+.sman33 .cover{background:radial-gradient(circle at 80% 30%,#9B7BFF,transparent 55%),linear-gradient(120deg,#14506b,#6C8CFF)}@media(min-width:760px){.work{grid-template-columns:repeat(3,1fr)}}
