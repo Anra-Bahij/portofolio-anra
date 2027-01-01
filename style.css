@@ -68,3 +68,5 @@ article.card .chips{margin-top:24px}
 .panel.in{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 .row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;color:var(--tx);text-decoration:none;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}.row small{display:block;opacity:.7;margin-top:4px}.row i{color:var(--a);font-style:normal}
+
+.ico.tiktok svg{filter:drop-shadow(-1.5px -1.5px 0 #25f4ee) drop-shadow(1.5px 1.5px 0 #fe2c55)}
