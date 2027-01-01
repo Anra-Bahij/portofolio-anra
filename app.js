@@ -17,9 +17,20 @@ const projects=()=>[
 const meta={pmr:[t=>t('Aplikasi Android','Android app'),['Kotlin','Compose','Supabase','Firebase'],'P33'],bnb:[t=>t('Website','Website'),['Web'],'BnB'],sman33:[t=>t('Web, PWA & Android','Web, PWA & Android'),['Web','PWA','Android'],'B33']}
 const chips=a=>`<ul class="chips">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`
 const card=p=>{const [cat,tech,mark]=meta[p.id];return `<a class="card project ${p.id}" href="#projects/${p.id}"><div class="cover" aria-hidden="true">${mark}</div><div class="body"><p class="cat">${cat(t)}</p><h3>${p.n}</h3><p>${p.d}</p><span class="badge">${p.s}</span>${chips(tech)}<b class="more">${t('Lihat detail','View details')}</b></div></a>`}
+const skills=[['Android','Kotlin, Jetpack Compose, Material 3, MVVM, StateFlow, CameraX, Android SDK, Gradle'],['Web','HTML, CSS, JavaScript, PWA, Vercel'],['Backend','Supabase, PostgreSQL, Firebase FCM, Vercel Functions'],['Tools','Git, GitHub, GitHub Actions, Termux, Linux, Claude']]
+let tab=0
+const row=(href,title,extra='',out='')=>`<a class="row" href="${href}"${out}><span><b>${title}</b>${extra}</span><i aria-hidden="true">↗</i></a>`
+const panel=()=>[
+()=>projects().map(p=>row('#projects/'+p.id,p.n,`<small>${p.d}</small>${chips(meta[p.id][1])}`)).join(''),
+()=>skills.map(([n,l])=>`<h3>${n}</h3>${chips(l.split(', '))}`).join(''),
+()=>contacts.filter(c=>c.publik).map(c=>row(c.u,c.n,'',' target="_blank" rel="noopener"')).join('')][tab]()
+const tabsView=()=>`<div class="tabs" style="--i:${tab}">${[t('Jelajahi Proyek','Explore Projects'),'Skill',t('Kontak','Contact')].map((n,i)=>`<button type="button" aria-pressed="${i==tab}">${n}</button>`).join('')}</div><div class="card panel">${panel()}</div>`
+function tabs(){const el=$('.tabs');if(el)el.onclick=e=>{const b=e.target.closest('button');if(!b)return
+const all=[...el.children];tab=all.indexOf(b);el.style.setProperty('--i',tab);all.forEach(x=>x.setAttribute('aria-pressed',x==b))
+const p=$('.panel');p.innerHTML=panel();p.classList.remove('in');void p.offsetWidth;p.classList.add('in')}}
 const views={
-home:()=>`<section class="hero"><div><p class="who"><b>Anra Syauqiy Bahij</b></p><h1>${t('Menjelajahi teknologi, menciptakan peluang.','Exploring technology, creating possibilities.')}</h1><p>${t('Belajar, membangun, dan berinovasi lewat aplikasi Android dan website.','Learning, building, and innovating through Android apps and websites.')}</p><div class="cta"><a class="btn primary" href="#projects">${t('Jelajahi proyek','Explore projects')}</a><a class="btn" href="#contact">${t('Hubungi saya','Contact me')}</a></div></div><div class="art" aria-hidden="true"><i class="ring r1"><b class="dot"></b></i><i class="ring r2"><b class="dot"></b></i><i class="core"><img src="foto-logo.jpg" alt=""></i></div></section>
-<h2>${t('Proyek unggulan','Featured projects')}</h2><div class="grid work">${projects().map(card).join('')}</div>
+home:()=>`<section class="hero"><div><p class="who"><b>Anra Syauqiy Bahij</b></p><h1>${t('Menjelajahi teknologi, menciptakan peluang.','Exploring technology, creating possibilities.')}</h1><p>${t('Belajar, membangun, dan berinovasi lewat aplikasi Android dan website.','Learning, building, and innovating through Android apps and websites.')}</p></div><div class="art" aria-hidden="true"><i class="ring r1"><b class="dot"></b></i><i class="ring r2"><b class="dot"></b></i><i class="core"><img src="foto-logo.jpg" alt=""></i></div></section>
+${tabsView()}
 <h2>Terminal</h2><div class="card term"><pre id="out" aria-live="polite">${t('Ketik "help"','Type "help"')}\n</pre><input id="cmd" aria-label="Terminal" autocomplete="off" placeholder="$"></div>`,
 about:()=>`<h1>${t('Tentang saya','About me')}</h1><p>${t('Saya gemar mencoba hal baru yang menantang. Bagi saya, kegigihan lebih berharga daripada hasil instan, karena proses membentuk pribadi yang lebih kuat.','I enjoy trying challenging new things. Persistence matters more to me than instant results, because the process makes you stronger.')}</p><h2>${t('Hobi','Hobbies')}</h2><p>${t('Sepak bola, game online, dan mengembangkan website.','Football, online games, and building websites.')}</p><h2>${t('Cita-cita','Goal')}</h2><p>${t('Menjadi pebisnis sukses yang memadukan teknologi dan kewirausahaan.','To become a successful entrepreneur combining technology and business.')}</p>`,
 projects:id=>{const p=projects().find(x=>x.id==id);return p?`<h1>${p.n}</h1><p>${p.d}</p><div class="grid">${p.parts.map(([n,tech,d,repo,web])=>`<article class="card"><h3>${n}</h3>${d.startsWith('<')?d:`<p>${d}</p>`}${tech?chips(tech.split(', ')):''}${repo?`<a class="btn" href="${repo}">Repository</a> `:''}${web?`<a class="btn" href="${web}">${t('Buka situs','Open site')}</a>`:''}</article>`).join('')}</div>`:`<h1>${t('Proyek','Projects')}</h1><div class="grid work">${projects().map(card).join('')}</div>`},
@@ -38,7 +49,7 @@ function menu(o){$('#nav').classList.toggle('open',o);$('#menu').setAttribute('a
 function render(){const [p,id]=(location.hash.slice(1)||'home').split('/');document.documentElement.lang=L;$('#lang').setAttribute('aria-checked',L=='en');$('#theme').setAttribute('aria-label',t('Ganti tema','Toggle theme'));menu(false)
 $('#nav').innerHTML=pages.map((x,i)=>`<a href="#${x}" ${x==p?'aria-current="page"':''}>${names()[i]}</a>`).join('')
 $('#app').innerHTML=views[p]?views[p](id):`<h1>404</h1><p>${t('Halaman tidak ditemukan.','Page not found.')}</p><a class="btn" href="#home">${t('Ke beranda','Back home')}</a>`
-$('#lanyard').hidden=p!='home';if(p=='stats')github();scrollTo(0,0)
+$('#lanyard').hidden=p!='home';tabs();if(p=='stats')github();scrollTo(0,0)
 const i=$('#cmd');if(i)i.onkeydown=e=>{if(e.key=='Enter'&&i.value.trim()){const c=i.value.trim().toLowerCase();history_.push(c);hi=history_.length;run(c);i.value=''}else if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(history_.length,hi+(e.key=='ArrowUp'?-1:1)));i.value=history_[hi]||''}}}
 const toggleTheme=()=>{const d=document.documentElement.dataset;d.theme=localStorage.theme=d.theme=='dark'?'light':'dark'},toggleLang=()=>{L=localStorage.lang=L=='id'?'en':'id';render()}
 function search(){const q=$('#q').value.toLowerCase()
