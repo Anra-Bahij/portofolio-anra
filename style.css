@@ -55,3 +55,4 @@ footer{margin-top:48px;padding:28px 20px;text-align:center;background:var(--card
 .idcard b{display:block;margin-top:5px;font-size:10px;line-height:1.2}
 .idcard small{display:block;margin-top:3px;font:7px ui-monospace,monospace;letter-spacing:.06em;color:#4d566e}
 html{overflow-x:hidden}
+@media(max-width:759px){.hero{padding-top:140px}}

@@ -14,7 +14,7 @@ draw()
 raf=drag||Math.abs(rx-x)+Math.abs(ry-y)+Math.abs(vx)+Math.abs(vy)>.5?requestAnimationFrame(step):0}
 function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
 function layout(){const w=document.documentElement.clientWidth
-ax=w<760?w-38:w*.9;rx=ax-(w<760?18:24);ry=w<760?Math.min(innerHeight*.6,430):Math.min(innerHeight*.34,300)
+ax=w<760?w-38:w*.9;rx=ax-(w<760?18:24);ry=w<760?70:90
 x=rx;y=ry;vx=vy=0;draw()}
 card.onpointerdown=e=>{card.setPointerCapture(e.pointerId);drag={dx:x-e.pageX,dy:y-e.pageY};vx=vy=0;wake()}
 card.onpointermove=e=>{if(!drag)return
@@ -24,5 +24,5 @@ card.onpointerup=card.onpointercancel=()=>{drag=null;if(still.matches){x=rx;y=ry
 let width=innerWidth
 addEventListener('resize',()=>{if(innerWidth!=width){width=innerWidth;layout()}})
 layout()
-if(!still.matches){x+=45;wake()}
+if(!still.matches){x+=18;wake()}
 })()
