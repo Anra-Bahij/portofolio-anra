@@ -80,8 +80,8 @@ const about=()=>`<div class="about">
 const effects=[
 ['blur','.hero h1,.about .intro h1,.vision'],
 ['slide','.edu li'],
-['stagger','.likes li,#app .grid>.card,.stats>.card,.frow'],
-['up','#app h1,#app h2,.hero p,.tabs,.panel,.term,.kicker,.shead,.intro .lead,#app section>p,.block,.edu,.sfoot']]
+['stagger','.likes li,.tracks li,#app .grid>.card,.stats>.card,.frow'],
+['up','.player,#app h1,#app h2,.hero p,.tabs,.panel,.term,.kicker,.shead,.intro .lead,#app section>p,.block,.edu,.sfoot']]
 let observer
 function reveal(){observer?.disconnect()
 if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return
@@ -103,7 +103,7 @@ stats:()=>`<div class="shead"><b>ANRA / ${t('STATISTIK','STATISTICS')}</b><span 
 <div class="card block"><h3>Repository Overview</h3><div id="gh" aria-live="polite">${t('Memuat data GitHub…','Loading GitHub data…')}</div></div>
 <div class="card block"><h3>Featured Repositories</h3>${projects().map(p=>`<a class="frow" href="#projects/${p.id}"><b>${p.n}</b><span class="tag">${{pmr:'Android',bnb:'Web',sman33:'Web & Android'}[p.id]}</span></a>`).join('')}</div>
 <p class="sfoot">Developer Analytics · ANRA</p>`,
-music:()=>`<h1>${t('Musik favorit','Favorite music')}</h1><div class="grid">${[['Serana','For Revenge'],['Duka','Last Child'],['Jakarta Hari Ini','For Revenge'],['Sampai Kau Jadi Milikku','Judika'],['Karna Kamu','Geisha'],['Where We Are','One Direction'],['Pompeii','Bastille']].map(([s,a])=>`<article class="card"><h3>${s}</h3><p>${a}</p><a class="btn" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${encodeURIComponent(s+' '+a)}">${t('Cari di YouTube Music','Find on YouTube Music')}</a></article>`).join('')}</div>`,
+music:()=>player.view(),
 contact:()=>`<h1>${t('Hubungi saya','Contact me')}</h1><div class="grid">${contacts.filter(c=>c.publik).map(c=>`<a class="card contact" href="${c.u}" target="_blank" rel="noopener"><span class="ico ${c.k||''}" style="--br:${c.c};--bg-ico:${c.bg||c.c}"><svg viewBox="${c.v||'0 0 24 24'}" aria-hidden="true">${c.i}</svg></span><b>${c.n}</b></a>`).join('')}</div>`}
 async function github(){const el=$('#gh'),esc=s=>String(s).replace(/[&<>"]/g,m=>`&#${m.charCodeAt()};`)
 const get=async u=>{const r=await fetch('https://api.github.com/'+u);if(!r.ok)throw 0;return r.json()}
@@ -123,7 +123,7 @@ function menu(o){$('#nav').classList.toggle('open',o);$('#menu').setAttribute('a
 function render(){const [p,id]=(location.hash.slice(1)||'home').split('/');document.documentElement.lang=L;$('#lang').setAttribute('aria-checked',L=='en');$('#theme').setAttribute('aria-label',t('Ganti tema','Toggle theme'));menu(false)
 $('#nav').innerHTML=pages.map((x,i)=>`<a href="#${x}" ${x==p?'aria-current="page"':''}>${names()[i]}</a>`).join('')
 $('#app').innerHTML=views[p]?views[p](id):`<h1>404</h1><p>${t('Halaman tidak ditemukan.','Page not found.')}</p><a class="btn" href="#home">${t('Ke beranda','Back home')}</a>`
-$('#lanyard').hidden=p!='home';tabs();if(p=='stats')github();scrollTo(0,0);reveal()
+$('#lanyard').hidden=p!='home';tabs();if(p=='stats')github();scrollTo(0,0);player.sync();reveal()
 const i=$('#cmd');if(i)i.onkeydown=e=>{if(e.key=='Enter'&&i.value.trim()){const c=i.value.trim().toLowerCase();history_.push(c);hi=history_.length;run(c);i.value=''}else if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(history_.length,hi+(e.key=='ArrowUp'?-1:1)));i.value=history_[hi]||''}}}
 const toggleTheme=()=>{const d=document.documentElement.dataset;d.theme=localStorage.theme=d.theme=='dark'?'light':'dark'},toggleLang=()=>{L=localStorage.lang=L=='id'?'en':'id';render()}
 function search(){const q=$('#q').value.toLowerCase()
